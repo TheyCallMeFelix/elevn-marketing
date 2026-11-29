@@ -16,6 +16,7 @@ export default function SiteFooter() {
           </div>
           <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px]">
             <a href="mailto:support@elevenstack.cc" className="font-medium text-signal no-underline transition-colors hover:text-[#ff9674]">Reach out to support</a>
+            <Link href="/terminal" className={linkStyle}>Terminal</Link>
             <Link href="/legal/privacy" className={linkStyle}>Privacy</Link>
             <Link href="/legal/terms" className={linkStyle}>Terms</Link>
             <a href="https://app.elevnos.com/legal/sms-consent-demo" className={linkStyle}>SMS consent</a>
