@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   openGraph: { title: 'Elevn Terminal | Take your business anywhere', description: 'A mobile payment experience built for businesses on the move.', url: '/terminal' },
 };
 
-const interest = 'mailto:support@elevenstack.cc?subject=Elevn%20Terminal%20early%20access';
+const interest = 'mailto:leads@elevenstack.cc?subject=Elevn%20Terminal%20early%20access';
 const primary = 'inline-flex items-center justify-center rounded-lg bg-signal px-6 py-4 text-sm font-bold text-obsidian no-underline hover:bg-[#ff9674]';
 const secondary = 'inline-flex items-center justify-center rounded-lg border border-line px-6 py-4 text-sm font-semibold text-white no-underline hover:bg-charcoal';
 const eyebrow = 'text-xs font-bold tracking-[0.18em] text-signal uppercase';
