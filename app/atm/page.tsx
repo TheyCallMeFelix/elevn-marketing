@@ -9,10 +9,10 @@ const eyebrow = 'text-xs font-bold uppercase tracking-[0.18em] text-signal';
 
 export const metadata: Metadata = {
   title: 'ATMs & ATM Processing | Elevn',
-  description: 'Bring cash access to your business with Genmega ATMs, shipping and programming included, optional wireless connectivity and ATM processing through Elevn.',
+  description: 'Own your ATM with 24/7 merchant app access, transaction visibility and remaining cash information. Explore Genmega equipment and ATM processing through Elevn.',
   alternates: { canonical: '/atm' },
-  openGraph: { title: 'Your location. Your ATM. | Elevn', description: 'Explore Genmega ATM equipment and processing. Starting at $2,657, with shipping and programming included.', url: '/atm', siteName: 'Elevn', type: 'website', images: [{url:'/og-elevn-hq.png',width:1200,height:630}] },
-  twitter: { card:'summary_large_image', title:'Your location. Your ATM. | Elevn', description:'ATM equipment and processing for your business.', images:['/og-elevn-hq.png'] },
+  openGraph: { title: 'Your location. Your ATM. | Elevn', description: 'Your ATM. Your numbers. Get 24/7 merchant app access from the start, with transaction and remaining cash visibility.', url: '/atm', siteName: 'Elevn', type: 'website', images: [{url:'/og-elevn-hq.png',width:1200,height:630}] },
+  twitter: { card:'summary_large_image', title:'Your location. Your ATM. | Elevn', description:'ATM equipment and processing with 24/7 merchant access and transparency from day one.', images:['/og-elevn-hq.png'] },
 };
 
 const models = [
@@ -42,6 +42,7 @@ function Machine({kind='single'}:{kind?:'single'|'dual'|'wall'}) {
 }
 
 const faq = [
+  ['When do I get access to my ATM information?', 'Merchant app access is set up during onboarding, before your first ATM transaction. You can check transaction activity and reported remaining cash around the clock; data freshness depends on connectivity and processing updates.'],
   ['What is included with the purchase?', 'The equipment price includes shipping, programming for a plug-and-play setup and a one-year parts-and-labor warranty. Review the applicable warranty and processing terms when ordering.'],
   ['Can I earn revenue from ATM withdrawals?', 'Eligible withdrawals can generate surcharge commissions. Your commission is calculated after applicable network, interchange, processor and other costs and Elevn’s retained processing margin, as defined in the processing agreement. Actual earnings vary by usage and costs.'],
   ['When are commissions paid?', 'The current processing agreement provides for monthly ACH commission payments on or before the 15th of the following month, subject to adjustments and offsets described in that agreement.'],
@@ -53,8 +54,8 @@ const faq = [
 export default function AtmPage(){return <main className="mx-auto w-[calc(100%_-_36px)] max-w-[1240px] sm:w-[calc(100%_-_64px)]">
   <section className="grid items-center gap-10 py-12 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14" aria-labelledby="atm-title">
     <div><div className={eyebrow}>Elevn / ATM solutions</div><h1 id="atm-title" className="mb-6 mt-5 text-[clamp(3rem,6.5vw,6.5rem)] font-bold leading-[0.99] tracking-[-0.075em]">Your location.<br/><span className="text-signal">Your ATM.</span></h1>
-      <p className="max-w-xl text-lg leading-relaxed text-muted sm:text-xl">Give customers convenient access to cash and create another potential revenue stream for your business. Elevn brings ATM equipment, programming and processing together in one straightforward ordering experience.</p>
-      <div className="mt-8 flex flex-wrap gap-3"><a href={order} className={primary}>Order your ATM <span aria-hidden="true" className="ml-3">↗</span></a><a href="#models" className={secondary}>Compare models</a></div>
+      <p className="max-w-xl text-lg leading-relaxed text-muted sm:text-xl">Give customers convenient access to cash while staying in control of your ATM. Get 24/7 access to your machine’s information through a merchant app, from transaction activity to remaining cash, with access set up before your first transaction.</p>
+      <div className="mt-8 flex flex-wrap gap-3"><a href={order} className={primary}>Order your ATM <span aria-hidden="true" className="ml-3">↗</span></a><a href="#merchant-access" className={secondary}>Explore merchant access</a></div>
       <p className="mt-5 text-sm text-muted">Equipment starts at <strong className="text-white">$2,657</strong> · Shipping and programming included.</p>
     </div>
     <figure className="relative m-0 overflow-hidden rounded-[32px] border border-line bg-[#17181c] px-6 pb-6 pt-10 sm:px-10">
@@ -66,6 +67,34 @@ export default function AtmPage(){return <main className="mx-auto w-[calc(100%_-
   </section>
   <section className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3" aria-label="Included with equipment">
     {['Shipping & programming included','One-year parts & labor warranty','Optional cellular connectivity'].map((item,i)=><div key={item} className="bg-charcoal p-6"><span className="text-xs font-bold text-signal">0{i+1}</span><p className="mb-0 mt-3 font-semibold">{item}</p></div>)}
+  </section>
+
+  <section id="merchant-access" className="scroll-mt-6 mt-10 grid items-center gap-10 overflow-hidden rounded-[28px] border border-line bg-charcoal p-7 sm:p-12 lg:grid-cols-[1fr_0.85fr]" aria-labelledby="access-title">
+    <div><div className={eyebrow}>The Elevn difference / Merchant access</div><h2 id="access-title" className="mb-4 mt-4 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">Your ATM.<br/>Your numbers.<br/><span className="text-signal">No blind spots.</span></h2>
+      <p className="max-w-xl text-lg leading-relaxed text-muted">You own the machine. You should never have to ask someone else what is happening inside it. With Elevn, merchant app access is set up before your first transaction, so you can stay informed from day one.</p>
+      <div className="mt-7 grid gap-5">
+        {[
+          ['24/7 access','Check your ATM information from your phone, on your schedule.'],
+          ['Transaction visibility','Review your ATM transaction activity without waiting for someone to send you a report.'],
+          ['Remaining cash','See the machine’s reported remaining cash balance and plan when to replenish it.'],
+          ['Transparency from day one','Get access before your first withdrawal, not after your first statement.'],
+        ].map(([title,description])=><div key={title} className="flex items-start gap-4"><span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-signal text-sm font-bold text-signal" aria-hidden="true">✓</span><div><h3 className="m-0 text-base font-semibold">{title}</h3><p className="mb-0 mt-1 text-sm leading-relaxed text-muted">{description}</p></div></div>)}
+      </div>
+      <p className="mb-0 mt-6 text-xs leading-relaxed text-muted">App access is arranged during ATM onboarding. Reported cash and transaction information depend on machine connectivity and processing data updates.</p>
+    </div>
+    <figure className="relative m-0 flex flex-col items-center justify-center rounded-2xl border border-line bg-obsidian px-4 py-8 sm:px-8">
+      <div className="w-full max-w-[280px] rounded-[36px] border border-[#575860] bg-[#090a0b] p-[7px] shadow-[0_24px_64px_#0008]">
+        <div className="rounded-[29px] bg-[#17181c] px-4 pb-5 pt-3"><div className="mx-auto mb-5 h-5 w-20 rounded-full bg-black" aria-hidden="true"/>
+          <div className="flex items-center justify-between gap-2"><span className="text-sm font-bold">ATM overview</span><span className="rounded-full bg-charcoal px-2 py-1 text-[10px] text-signal">Merchant view</span></div>
+          <div className="mt-5 rounded-xl border border-line bg-obsidian p-4"><span className="block text-xs text-muted">Remaining cash</span><strong className="mt-2 block text-3xl tracking-tight tabular-nums">$2,480.00</strong><div className="mt-3 h-1.5 overflow-hidden rounded-full bg-charcoal"><div className="h-full w-[62%] rounded-full bg-signal"/></div></div>
+          <div className="mt-3 rounded-xl border border-line bg-obsidian p-4"><span className="block text-xs text-muted">Withdrawals today</span><strong className="mt-1 block text-2xl tabular-nums">18</strong></div>
+          <div className="mt-5 text-xs font-semibold">Recent transactions</div>
+          {['$80.00','$40.00','$100.00'].map((amount,i)=><div key={amount} className="mt-2 flex justify-between gap-2 border-t border-line py-2 text-xs"><span className="text-muted">Withdrawal {i+1}</span><span className="font-semibold tabular-nums">{amount}</span></div>)}
+          <div className="mx-auto mt-3 h-1 w-20 rounded-full bg-[#56575c]" aria-hidden="true"/>
+        </div>
+      </div>
+      <figcaption className="mt-5 text-center text-xs leading-relaxed text-muted">Illustrative merchant app view · sample data, not an actual app screenshot</figcaption>
+    </figure>
   </section>
   <section id="models" className="scroll-mt-6 py-16 sm:py-24">
     <div className={eyebrow}>Choose your equipment</div><h2 className="mb-3 mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">The right ATM for your business.</h2><p className="mb-8 max-w-2xl leading-relaxed text-muted">Three configurations, from an indoor single-cassette machine to through-the-wall equipment.</p>
