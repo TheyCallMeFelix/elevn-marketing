@@ -23,7 +23,7 @@ export default function BrandedMessagingPreview(){
         </div>
         <div style={{padding:'14px 0 20px'}}>
           <div style={{margin:'0 14px 12px',padding:13,borderRadius:'14px 14px 14px 4px',background:'#E1E6DC',color:'#232924',fontSize:13,lineHeight:1.55}}><strong>New season. New essentials.</strong><br/>Our winter edit has arrived. Explore thoughtfully designed everyday gear, and enjoy 20% off your first order with code WINTER20.</div>
-          <div role="region" aria-label="Example swipeable product carousel" tabIndex={0} style={{display:'flex',overflowX:'auto',scrollSnapType:'x mandatory',gap:10,padding:'0 14px 12px',WebkitOverflowScrolling:'touch'}}>
+          <div role="region" aria-label="Example swipeable product carousel" tabIndex={0} style={{display:'flex',overflowX:'auto',scrollSnapType:'x mandatory',gap:10,padding:'0 14px 12px'}}>
             {collection.map(item=><div key={item.kind} style={{flex:'0 0 78%',maxWidth:260,scrollSnapAlign:'start',background:'#fff',border:'1px solid #DCE0D8',borderRadius:14,overflow:'hidden',color:'#232924'}}>
               <div style={{background:item.background,aspectRatio:'240 / 158'}}><ProductArt kind={item.kind}/></div>
               <div style={{padding:13}}><div style={{fontSize:15,fontWeight:800}}>{item.title}</div><div style={{fontSize:12,lineHeight:1.5,marginTop:5,minHeight:36,color:'#536057'}}>{item.description}</div><div style={{marginTop:10,textAlign:'center',padding:9,borderTop:'1px solid #DFE3DC',color:'#2D493E',fontSize:13,fontWeight:700}}>{item.button} →</div></div>

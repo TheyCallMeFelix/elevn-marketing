@@ -1,4 +1,4 @@
-import BrandedMessagingPreview from "@/components/branded-messaging-preview";
+import BrandedMessagingPreview from "../../../components/branded-messaging-preview";
 import Link from 'next/link';
 export const metadata = {
   "title": "Payments | Elevn",

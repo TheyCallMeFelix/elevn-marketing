@@ -1,6 +1,6 @@
 'use client';
 
-import BrandedMessagingPreview from "@/components/branded-messaging-preview";
+import BrandedMessagingPreview from "../components/branded-messaging-preview";
 import Link from 'next/link';
 import {useState} from 'react';
 const views={payments:{label:'PAYMENTS RECEIVED',amount:'$24,860',cents:'.00',note:'128 transactions',panel:'payment'},invoices:{label:'OUTSTANDING INVOICES',amount:'$8,250',cents:'.00',note:'Awaiting payment',panel:'invoice'},reports:{label:'PAYMENT VOLUME',amount:'$24,860',cents:'.00',note:'Last 30 days',panel:'report'}} as const;
