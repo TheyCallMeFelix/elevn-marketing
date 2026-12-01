@@ -14,7 +14,7 @@ const secondary = 'inline-flex items-center justify-center rounded-lg border bor
 const eyebrow = 'text-xs font-bold tracking-[0.18em] text-signal uppercase';
 const features = [
   {number:'01', title:'Your phone. Your checkout.', description:'Tap to Pay on compatible phones is part of our roadmap, with the goal of accepting contactless cards and digital wallets without carrying a separate reader.'},
-  {number:'02', title:'Your business. Your pricing.', description:'Planned cash discount and dual pricing options let you offer customers clear cash and card prices at checkout. Choose the pricing model that fits your business, subject to eligibility and applicable requirements.'},
+  {number:'02', title:'Your business. Your pricing.', description:'Offer clear cash and card prices with built-in cash discount and dual pricing options. Choose the pricing model that fits your business, subject to eligibility and applicable requirements.'},
   {number:'03', title:'Receipts without the paperwork.', description:'A digital receipt experience designed to give customers a clear record of their payment and keep your team organized.'},
   {number:'04', title:'One connected business.', description:'The goal is to connect mobile payments to the same Elevn workspace you use to manage customers, invoices and payment activity.'},
 ];
