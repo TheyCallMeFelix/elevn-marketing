@@ -16,12 +16,14 @@ export const metadata: Metadata = {
 };
 
 const models = [
-  {name:'Genmega G2500',variant:'Single cassette',price:'$2,657.00',tag:'Most popular',kind:'single',copy:'A reliable indoor ATM for locations looking to offer convenient cash access.'},
-  {name:'Genmega G2500',variant:'Dual cassette',price:'$3,203.84',tag:'Higher capacity',kind:'dual',copy:'A higher-capacity configuration for busier locations that need more cash capacity.'},
+  {name:'Genmega G2500',variant:'Single cassette',price:'$2,649.00',tag:'Most popular',kind:'single',copy:'A reliable indoor ATM for locations looking to offer convenient cash access.'},
+  {name:'Genmega G2500',variant:'Dual cassette',price:'$2,999.00',tag:'Higher capacity',kind:'dual',copy:'A higher-capacity configuration for busier locations that need more cash capacity.'},
+  {name:'Genmega Onyx',variant:'Single cassette · 1,000 notes',price:'$2,799.00',tag:'Premium',kind:'onyx-single',copy:'A premium indoor ATM with a 1,000-note cassette.'},
+  {name:'Genmega Onyx',variant:'Dual cassette · 2,000 notes',price:'$3,199.00',tag:'Premium · higher capacity',kind:'onyx-dual',copy:'A premium indoor ATM with two 1,000-note cassettes.'},
   {name:'Genmega Onyx',variant:'Through-the-wall',price:'$5,603.00',tag:'Built-in configuration',kind:'wall',copy:'A through-the-wall model suited to high-traffic locations with appropriate installation space.'},
 ] as const;
 
-function Machine({kind='single'}:{kind?:'single'|'dual'|'wall'}) {
+function Machine({kind='single'}:{kind?:'single'|'dual'|'onyx-single'|'onyx-dual'|'wall'}) {
   const wall = kind==='wall';
   return <svg viewBox="0 0 260 320" className="block h-full w-full" aria-hidden="true" fill="none">
     <ellipse cx="133" cy="298" rx="86" ry="10" fill="#08090b" opacity=".7"/>
@@ -37,7 +39,7 @@ function Machine({kind='single'}:{kind?:'single'|'dual'|'wall'}) {
     {Array.from({length:9},(_,i)=><rect key={i} x={85+(i%3)*17} y={(wall?197:162)+Math.floor(i/3)*6} width="12" height="4" rx="1" fill="#97989c"/>)}
     <rect x="153" y={wall?198:163} width="28" height="9" rx="2" fill="#08090a" stroke="#ff7849"/>
     <rect x="79" y={wall?229:216} width="102" height="13" rx="3" fill="#0a0b0d" stroke="#62636a"/>
-    {!wall&&<><rect x="63" y="244" width="134" height="37" rx="4" fill="#232429" stroke="#38393f"/>{kind==='dual'&&<path d="M64 262h132" stroke="#4f5057"/>}<circle cx="183" cy="252" r="3" fill="#85868c"/></>}
+    {!wall&&<><rect x="63" y="244" width="134" height="37" rx="4" fill="#232429" stroke="#38393f"/>{(kind==='dual'||kind==='onyx-dual')&&<path d="M64 262h132" stroke="#4f5057"/>}<circle cx="183" cy="252" r="3" fill="#85868c"/></>}
   </svg>;
 }
 
@@ -56,7 +58,7 @@ export default function AtmPage(){return <main className="mx-auto w-[calc(100%_-
     <div><div className={eyebrow}>Elevn / ATM solutions</div><h1 id="atm-title" className="mb-6 mt-5 text-[clamp(3rem,6.5vw,6.5rem)] font-bold leading-[0.99] tracking-[-0.075em]">Your location.<br/><span className="text-signal">Your ATM.</span></h1>
       <p className="max-w-xl text-lg leading-relaxed text-muted sm:text-xl">Give customers convenient access to cash while staying in control of your ATM. Get 24/7 access to your machine’s information through a merchant app, from transaction activity to remaining cash, with access set up before your first transaction.</p>
       <div className="mt-8 flex flex-wrap gap-3"><a href={order} className={primary}>Order your ATM <span aria-hidden="true" className="ml-3">↗</span></a><a href="#merchant-access" className={secondary}>Explore merchant access</a></div>
-      <p className="mt-5 text-sm text-muted">Equipment starts at <strong className="text-white">$2,657</strong> · Shipping and programming included.</p>
+      <p className="mt-5 text-sm text-muted">Equipment starts at <strong className="text-white">$2,649</strong> · Shipping and programming included.</p>
     </div>
     <figure className="relative m-0 overflow-hidden rounded-[32px] border border-line bg-[#17181c] px-6 pb-6 pt-10 sm:px-10">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_65%_65%,#ff784925,transparent_66%)]" aria-hidden="true"/>
@@ -97,7 +99,7 @@ export default function AtmPage(){return <main className="mx-auto w-[calc(100%_-
     </figure>
   </section>
   <section id="models" className="scroll-mt-6 py-16 sm:py-24">
-    <div className={eyebrow}>Choose your equipment</div><h2 className="mb-3 mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">The right ATM for your business.</h2><p className="mb-8 max-w-2xl leading-relaxed text-muted">Three configurations, from an indoor single-cassette machine to through-the-wall equipment.</p>
+    <div className={eyebrow}>Choose your equipment</div><h2 className="mb-3 mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">The right ATM for your business.</h2><p className="mb-8 max-w-2xl leading-relaxed text-muted">Five configurations, from reliable G2500 indoor machines to premium Onyx and through-the-wall equipment.</p>
     <div className="grid gap-4 lg:grid-cols-3">{models.map(m=><article key={m.kind} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-charcoal"><div className="relative h-64 bg-[#16171a] p-4"><Machine kind={m.kind}/><span className="absolute left-4 top-4 rounded-full border border-line bg-obsidian px-3 py-1 text-xs font-medium text-signal">{m.tag}</span></div><div className="flex flex-1 flex-col p-6"><h3 className="m-0 text-2xl font-semibold tracking-tight">{m.name}</h3><span className="mt-1 text-sm text-muted">{m.variant}</span><p className="min-h-[3rem] text-sm leading-relaxed text-muted">{m.copy}</p><div className="mt-auto border-t border-line pt-5"><strong className="block text-3xl tracking-tight">{m.price}</strong><span className="mt-1 block text-xs text-muted">Pay in full · shipping & programming included</span><a href={order} className={primary+' mt-5 w-full'}>Choose at checkout ↗</a></div></div></article>)}</div>
     <p className="mt-4 text-xs leading-relaxed text-muted">Illustrations are not manufacturer product photographs. Equipment prices reflect the current order-page listings; confirm final pricing and availability at checkout.</p>
   </section>
