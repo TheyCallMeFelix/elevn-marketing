@@ -15,7 +15,8 @@ export default function SiteFooter() {
             <small className="text-xs text-[#909198]">© {new Date().getFullYear()} ElevenStack LLC</small>
           </div>
           <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px]">
-            <a href="mailto:support@elevenstack.cc" className="font-medium text-signal no-underline transition-colors hover:text-[#ff9674]">Reach out to support</a>
+            <a href="mailto:support@elevnos.com" className="font-medium text-signal no-underline transition-colors hover:text-[#ff9674]">Reach out to support</a>
+            <a href="mailto:hello@elevnos.com" className={linkStyle}>General inquiries</a>
             <Link href="/terminal" className={linkStyle}>Terminal</Link>
             <Link href="/atm" className={linkStyle}>ATMs</Link>
             <Link href="/legal/privacy" className={linkStyle}>Privacy</Link>

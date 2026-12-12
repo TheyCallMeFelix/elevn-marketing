@@ -1,6 +1,6 @@
 # Elevn marketing
 
-Next.js App Router, React, TypeScript and Tailwind CSS. Shared site navigation and footer use Tailwind utilities; route-scoped CSS preserves bespoke artwork and product previews. Legacy .html URLs permanently redirect to clean routes. The merchant application and live demo login remain at app.elevnos.com. Support remains support@elevenstack.cc.
+Next.js App Router, React, TypeScript and Tailwind CSS. Shared site navigation and footer use Tailwind utilities; route-scoped CSS preserves bespoke artwork and product previews. Legacy .html URLs permanently redirect to clean routes. The merchant application and live demo login remain at app.elevnos.com. Customer support is routed to support@elevnos.com. Legacy email accounts and transactional email infrastructure are unchanged.
 
 Run npm install, npm run dev, npm run typecheck, or npm run build. Public marketing indexing is enabled only on Vercel production (`VERCEL_ENV=production`). Preview, development and unknown environments retain noindex/nofollow and publish no sitemap URLs. Paid acquisition pages and legal pages retain their existing noindex/nofollow restrictions; draft legal text is unchanged. Production `robots.txt` advertises `https://elevnos.com/sitemap.xml`, which lists canonical public marketing routes only. Do not disallow noindexed legal or campaign pages in production robots.txt: crawlers need access to read the noindex directive.
 

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 const order = 'https://app.elevnos.com/payments/atm';
-const contact = 'mailto:leads@elevenstack.cc?subject=Elevn%20ATM%20inquiry';
+const contact = 'mailto:sales@elevnos.com?subject=Elevn%20ATM%20inquiry';
 const primary = 'inline-flex items-center justify-center rounded-lg bg-signal px-6 py-4 text-sm font-bold text-obsidian no-underline hover:bg-[#ff9674]';
 const secondary = 'inline-flex items-center justify-center rounded-lg border border-line px-6 py-4 text-sm font-semibold text-white no-underline hover:bg-charcoal';
 const eyebrow = 'text-xs font-bold uppercase tracking-[0.18em] text-signal';
