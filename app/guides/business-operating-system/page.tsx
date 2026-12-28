@@ -1,0 +1,21 @@
+import Link from 'next/link';
+import { pageMetadata } from '../../seo-metadata';
+import StructuredData from '../../../components/structured-data';
+const title = 'What Is a Business Operating System for Small Businesses?';
+const description = 'Learn what a business operating system is, how it differs from standalone invoicing or CRM software, and how Elevn connects everyday service-business workflows.';
+export const metadata = pageMetadata({title: title + ' | Elevn', description, canonical: '/guides/business-operating-system'});
+export default function Page() {
+ return <main className="mx-auto w-[calc(100%_-_36px)] max-w-[900px] py-12 sm:py-20">
+  <StructuredData data={{'@context':'https://schema.org','@type':'Article',headline:title,description,mainEntityOfPage:'https://elevnos.com/guides/business-operating-system',author:{'@type':'Organization',name:'Elevn',url:'https://elevnos.com'},publisher:{'@id':'https://elevnos.com/#organization'}}}/>
+  <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted"><Link href="/">Home</Link> / <Link href="/resources">Resources</Link></nav>
+  <article className="space-y-7 text-muted leading-relaxed">
+   <h1 className="text-4xl font-bold leading-tight text-white sm:text-5xl">{title}</h1>
+   <p className="text-lg">A business operating system is software that brings core business workflows into a connected workspace. For a service business, that means keeping customer records, estimates, invoices, forms, payments and business activity together rather than re-entering the same information in unrelated tools.</p>
+   <section className="space-y-3"><h2 className="text-2xl font-bold text-white">How is a business OS different from CRM or invoicing software?</h2><p>A CRM focuses on customer information and relationships. Invoicing software focuses on bills and balances. A business OS connects those tasks so customer context follows the work from quote to invoice to payment. It is not necessarily a replacement for your accounting ledger, payroll or inventory system; check your actual workflow before switching.</p></section>
+   <section className="space-y-3"><h2 className="text-2xl font-bold text-white">A practical example: a service business</h2><ol className="list-decimal space-y-2 pl-6"><li>Capture a customer request with a <Link className="text-signal" href="/features/forms">digital intake form</Link>.</li><li>Prepare an <Link className="text-signal" href="/features/estimates">estimate</Link> and send it for approval.</li><li>Convert accepted work into an <Link className="text-signal" href="/features/invoicing">invoice</Link> with itemized services.</li><li>Record an external payment, or collect a card payment after compatible processing activation.</li><li>Review the customer history and open invoice balance before scheduling follow-up work.</li></ol><p>Keeping these steps connected reduces duplicate entry and makes it easier to see what remains unpaid.</p></section>
+   <section className="space-y-3"><h2 className="text-2xl font-bold text-white">What should you look for when comparing business management software?</h2><ul className="list-disc space-y-2 pl-6"><li>Can you move an accepted quote into an invoice?</li><li>Can staff work with appropriate permissions and separate customer records?</li><li>Can customers pay online, and do you need an activated merchant account?</li><li>Can you schedule repeat invoices separately from automatic card charges?</li><li>Which capabilities are included in each plan, and which payment fees are separate?</li></ul></section>
+   <section className="space-y-3"><h2 className="text-2xl font-bold text-white">How Elevn fits</h2><p>Elevn Business OS is available for small and service-based businesses. Core, Growth and Multi-Location offer different levels of software access. Subscribe without a merchant account and enable eligible integrated payments separately. Text-to-pay, automatic card charges and some customer management tools depend on plan and gateway.</p><p><Link className="text-signal" href="/pricing">Compare plans</Link> or <Link className="text-signal" href="/demo">explore the demo.</Link></p></section>
+   <p><Link className="text-signal" href="/guides/invoice-payment-workflow">Next: how to invoice customers and collect payments →</Link></p>
+  </article>
+ </main>;
+}
