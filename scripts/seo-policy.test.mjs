@@ -17,9 +17,12 @@ test('production indexing, crawler policy and sitemap are aligned', () => {
     sitemap: 'https://elevnos.com/sitemap.xml',
   });
   const urls = policy.marketingSitemap('production').map(entry => entry.url);
-  assert.equal(urls.length, 17);
+  assert.equal(urls.length, 20);
   assert.equal(new Set(urls).size, urls.length);
   assert.ok(urls.includes('https://elevnos.com/'));
+  assert.ok(urls.includes('https://elevnos.com/payment-professionals'));
+  assert.ok(urls.includes('https://elevnos.com/guides/business-operating-system'));
+  assert.ok(urls.includes('https://elevnos.com/guides/invoice-payment-workflow'));
   for (const url of urls) {
     const parsed = new URL(url);
     assert.equal(parsed.origin, 'https://elevnos.com');
@@ -63,4 +66,17 @@ test('legal and acquisition indexing restrictions are preserved', async () => {
     const content = await readFile(new URL(path, import.meta.url), 'utf8');
     assert.match(content, /robots\s*:\s*\{\s*index\s*:\s*false\s*,\s*follow\s*:\s*false\s*\}/);
   }
+});
+
+
+test('shared metadata provides consistent canonical and social URLs', async () => {
+  const source = await readFile(new URL('../app/seo-metadata.ts', import.meta.url), 'utf8');
+  const { outputText } = ts.transpileModule(source, {compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}});
+  const { pageMetadata } = await import('data:text/javascript;base64,' + Buffer.from(outputText).toString('base64'));
+  const metadata = pageMetadata({title:'Test',description:'Example',canonical:'/resources'});
+  assert.equal(metadata.alternates.canonical, '/resources');
+  assert.equal(metadata.openGraph.url, '/resources');
+  assert.equal(metadata.openGraph.title, metadata.title);
+  assert.equal(metadata.twitter.description, metadata.description);
+  assert.ok(!metadata.robots, 'page metadata must inherit environment indexing policy');
 });
